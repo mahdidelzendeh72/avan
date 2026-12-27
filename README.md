@@ -15,6 +15,10 @@
   <img alt="offline" src="https://img.shields.io/badge/privacy-100%25%20on--device-22c55e">
 </p>
 
+<p align="center">
+  <b><a href="https://mahdidelzendeh72.github.io/avan/">▶️ Try the live web demo</a></b> — امتحان آنلاین، بدون نصب
+</p>
+
 ---
 
 ## ✨ What is Avan?
@@ -47,8 +51,9 @@ offline immediately.
 > Prefer no install? Grab the **portable** zip from Releases, extract it anywhere, and run `Avan.exe`.
 
 ### Web (PWA)
-Serve the `voice-app/` folder over HTTP(S) and open it in a browser (microphone needs a
-secure context — `localhost` or HTTPS):
+Just open the **[live demo](https://mahdidelzendeh72.github.io/avan/)** — no install needed.
+Or run it yourself: serve the `voice-app/` folder over HTTP(S) and open it in a browser
+(microphone needs a secure context — `localhost` or HTTPS):
 
 ```bash
 cd voice-app
