@@ -111,7 +111,10 @@ async function createWindow() {
   win.on("close", (event) => {
     if (process.platform === "win32" && !isQuitting) {
       event.preventDefault();
-      win.hide();
+      // hide() can suspend the audio worklet on Windows. A minimized window
+      // stays active with backgroundThrottling disabled while leaving the taskbar.
+      win.minimize();
+      win.setSkipTaskbar(true);
     }
   });
   win.on("closed", () => { mainWindow = null; });
@@ -126,6 +129,7 @@ async function createWindow() {
 
 function showMainWindow() {
   if (!mainWindow || mainWindow.isDestroyed()) return;
+  mainWindow.setSkipTaskbar(false);
   if (mainWindow.isMinimized()) mainWindow.restore();
   mainWindow.show();
   mainWindow.focus();
