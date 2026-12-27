@@ -1,0 +1,39 @@
+Avan — Voice to Text
+Copyright (C) 2026 Avan
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See the LICENSE file for the full text.
+
+================================================================================
+Third-party components
+================================================================================
+
+tinyasr — speech-recognition engine (the heart of Avan)
+    Copyright (C) Telegram Messenger
+    Source : https://github.com/dkaraush/tinyasr
+    Models : https://huggingface.co/TelegramMessenger/TinyASR
+    License: GNU General Public License v3.0
+
+    Avan bundles, and runs entirely on, components from the tinyasr project
+    published by Telegram:
+      - the tinyasr WebAssembly build (assets/tinyasr.wasm, tinyasr-relaxed.wasm)
+      - the Silero VAD model          (assets/silero_vad.onnx.gz)
+      - the tinypar punctuation model (assets/tinypar.tpar.gz)
+      - the en-fa language model      (assets/en-fa.tzf.gz)
+    Additional language packs are downloaded on demand from the tinyasr release.
+
+    Because Avan links the GPL-3.0 tinyasr engine, Avan as a whole is
+    distributed under the GNU General Public License v3.0.
+
+Silero VAD — voice-activity detection (bundled inside tinyasr)
+    Source : https://github.com/snakers4/silero-vad
+    License: MIT License
+
+IBM Plex Sans & Sahel — user-interface fonts (assets/fonts)
+    License: SIL Open Font License 1.1 — see assets/fonts/OFL.txt
+
+Electron — desktop runtime (desktop build only)
+    Source : https://github.com/electron/electron
+    License: MIT License

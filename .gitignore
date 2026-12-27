@@ -1,0 +1,17 @@
+# dependencies
+**/node_modules/
+
+# desktop build artifacts (installer / portable / electron-builder output)
+desktop/portable/
+desktop/release/
+desktop/dist/
+desktop/installer/payload/
+desktop/installer/*.exe
+
+# OS / editor noise
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+*.log
+._*
