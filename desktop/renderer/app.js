@@ -366,6 +366,7 @@ async function startRecording() {
   setMicUi();
   try {
     await ensureEngine();
+    if (!recording) return;
     await ensureActive(active, (l, tot) => setStatus("downloading", tot ? Math.round((l / tot) * 100) : 0));
   } catch (e) {
     recording = false;
@@ -384,6 +385,11 @@ async function startRecording() {
     setMicUi();
     setStatus("idle");
     toast(t("micDenied"));
+    return;
+  }
+  if (!recording) {
+    micStream.getTracks().forEach((track) => track.stop());
+    micStream = null;
     return;
   }
 
@@ -412,7 +418,7 @@ async function startRecording() {
 }
 
 async function stopRecording(fromError) {
-  if (!recording && !audioCtx) return;
+  if (!recording && !audioCtx && !micStream) return;
   recording = false;
   clearInterval(timerId);
   try { micNode && (micNode.port.onmessage = null); } catch {}
@@ -434,6 +440,66 @@ async function stopRecording(fromError) {
 function toggleRecording() {
   if (recording || audioCtx) stopRecording();
   else startRecording();
+}
+
+/* ---------- desktop push-to-talk ---------- */
+let desktopSession = null;
+
+function beginDesktopRecording() {
+  if (desktopSession || recording || audioCtx) return;
+  committed = [];
+  partial = [];
+  detectedLang = "";
+  render();
+  const session = { stopping: false };
+  desktopSession = session;
+  window.avanDesktop.setState("preparing");
+  session.started = startRecording().then(() => {
+    if (recording && !session.stopping) window.avanDesktop.setState("recording");
+    else if (!session.stopping) {
+      setStatus("idle");
+      desktopSession = null;
+      window.avanDesktop.setState("idle");
+    }
+  }).catch(async (error) => {
+    console.error("Desktop recording failed:", error);
+    toast(t("engineError"));
+    await stopRecording(true);
+    if (!session.stopping) {
+      setStatus("idle");
+      desktopSession = null;
+      window.avanDesktop.setState("idle");
+    }
+  });
+}
+
+async function finishDesktopRecording() {
+  const session = desktopSession;
+  if (!session || session.stopping) return;
+  session.stopping = true;
+  // Cancel an in-progress model load; after getUserMedia, startRecording also
+  // releases the stream if the key was released before capture began.
+  recording = false;
+  setMicUi();
+  window.avanDesktop.setState("finishing");
+  try {
+    await session.started;
+    await stopRecording();
+    const text = wordsToText(committed).trim();
+    if (text) window.avanDesktop.result(text);
+  } finally {
+    setStatus("idle");
+    setMicUi();
+    desktopSession = null;
+    window.avanDesktop.setState("idle");
+  }
+}
+
+if (window.avanDesktop) {
+  window.avanDesktop.onRecord((action) => {
+    if (action === "start" || (action === "toggle" && !desktopSession)) beginDesktopRecording();
+    else if (action === "stop" || action === "toggle") finishDesktopRecording().catch(console.error);
+  });
 }
 
 /* ---------- UI chrome ---------- */

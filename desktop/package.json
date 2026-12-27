@@ -29,8 +29,13 @@
     },
     "files": [
       "main.js",
+      "preload.js",
+      "overlay.html",
+      "overlay.js",
+      "right-alt.ps1",
       "renderer/**/*",
-      "build/icon.png"
+      "build/icon.png",
+      "build/icon.ico"
     ],
     "win": {
       "target": [
