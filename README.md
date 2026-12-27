@@ -37,6 +37,7 @@ you can install with one click.
 - 🌍 **75+ languages** — Persian + English bundled; install others on demand from the language panel.
 - 🔌 **Fully offline & private** — 100% on-device inference; nothing is uploaded.
 - 📋 **One-tap copy** of the recognised text.
+- 🎛️ **Windows desktop dictation** — drag the floating microphone anywhere, or hold Right Alt to record. Releasing it copies the finished transcript and pastes into the focused app.
 - 🌓 **Clean, bilingual UI** (فارسی / English) with RTL support.
 - 💾 **Installable** — PWA install in the browser, or a one-click Windows installer.
 
@@ -49,6 +50,10 @@ shortcuts, and the Persian+English model is **bundled inside the installer** so 
 offline immediately.
 
 > Prefer no install? Grab the **portable** zip from Releases, extract it anywhere, and run `Avan.exe`.
+
+On Windows, the slim floating recording bar starts at the bottom of the screen. Drag it to move it, click it to start or stop recording, or hold **Right Alt** and release to finish. The bar animates while recording. The finished text stays in the clipboard and is pasted into the focused app. Right-click the bar to bring Avan to the front.
+While Avan is running, Right Alt is reserved for dictation (including AltGr shortcuts in other apps).
+Closing the main window keeps Avan running in the Windows notification area. Click its tray icon or right-click the floating bar to reopen the window; use **Quit Avan** in the tray menu to exit completely.
 
 ### Web (PWA)
 Just open the **[live demo](https://mahdidelzendeh72.github.io/avan/)** — no install needed.

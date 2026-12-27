@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
+    button {
+      box-sizing: border-box; width: 104px; height: 32px; margin: 4px; padding: 0 12px;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+      background: rgba(17,24,39,.94); color: #e7edf7; cursor: grab;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.3);
+      font: 600 10px/1 system-ui, sans-serif; letter-spacing: .12em;
+      touch-action: none; user-select: none; position: relative;
+      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+    }
+    button:active { cursor: grabbing; }
+    button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+    button::after {
+      content: ""; position: absolute; inset: -2px; border: 1px solid currentColor;
+      border-radius: inherit; opacity: 0; pointer-events: none;
+    }
+    .dot { width: 5px; height: 5px; border-radius: 50%; background: #8290a6; flex: none; pointer-events: none; }
+    .visual { width: 16px; height: 16px; position: relative; flex: none; pointer-events: none; }
+    .visual svg, .wave { position: absolute; inset: 0; width: 16px; height: 16px; }
+    .visual svg { transition: opacity .18s ease, transform .18s ease; }
+    .wave { display: flex; align-items: center; justify-content: center; gap: 1.5px; opacity: 0; transform: scale(.7); transition: opacity .18s ease, transform .18s ease; }
+    .wave i { display: block; width: 2px; height: 5px; border-radius: 2px; background: currentColor; animation: level .75s ease-in-out infinite alternate paused; }
+    .wave i:nth-child(2) { height: 10px; animation-delay: -.35s; }
+    .wave i:nth-child(3) { height: 15px; animation-delay: -.55s; }
+    .wave i:nth-child(4) { height: 9px; animation-delay: -.2s; }
+    .wave i:nth-child(5) { height: 12px; animation-delay: -.45s; }
+    .label { min-width: 29px; text-align: left; pointer-events: none; }
+    button[data-state="preparing"], button[data-state="finishing"] { color: #fbbf24; border-color: rgba(251,191,36,.48); }
+    button[data-state="recording"] { color: #fff; background: rgba(154,31,54,.96); border-color: rgba(255,174,187,.65); box-shadow: 0 3px 14px rgba(140,24,45,.4); }
+    button[data-state="recording"] .dot { background: #fff; animation: blink 1s ease-in-out infinite; }
+    button[data-state="preparing"] .dot, button[data-state="finishing"] .dot { background: #fbbf24; animation: blink .7s ease-in-out infinite; }
+    button[data-state="preparing"] .visual svg, button[data-state="recording"] .visual svg { opacity: 0; transform: scale(.65); }
+    button[data-state="preparing"] .wave, button[data-state="recording"] .wave { opacity: 1; transform: scale(1); }
+    button[data-state="preparing"] .wave i, button[data-state="recording"] .wave i { animation-play-state: running; }
+    button[data-state="recording"]::after { animation: halo 1.5s ease-out infinite; }
+    @keyframes level { from { transform: scaleY(.5); } to { transform: scaleY(1.2); } }
+    @keyframes blink { 50% { opacity: .35; } }
+    @keyframes halo { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(1.09); } }
+    @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <button id="record" type="button" title="Click to record · drag to move · right-click to open Avan" aria-label="Start recording" aria-pressed="false" data-state="idle">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="visual" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <span class="wave"><i></i><i></i><i></i><i></i><i></i></span>
+    </span>
+    <span id="modeLabel" class="label" aria-hidden="true">AVAN</span>
+  </button>
+  <script src="overlay.js"></script>
+</body>
+</html>

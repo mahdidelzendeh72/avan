@@ -44,6 +44,9 @@ console.log("4/7 installing our app into resources/app");
 const appOut = path.join(APPDIR, "resources", "app");
 fs.mkdirSync(appOut, { recursive: true });
 fs.copyFileSync(path.join(ROOT, "main.js"), path.join(appOut, "main.js"));
+for (const file of ["preload.js", "overlay.html", "overlay.js", "right-alt.ps1"]) {
+  fs.copyFileSync(path.join(ROOT, file), path.join(appOut, file));
+}
 copyDir(path.join(ROOT, "renderer"), path.join(appOut, "renderer"));
 copyDir(path.join(ROOT, "build"), path.join(appOut, "build"));
 fs.writeFileSync(
